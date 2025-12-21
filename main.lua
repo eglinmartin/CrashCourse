@@ -8,7 +8,6 @@ local DrumKit = require("src/drumkit")
 
 
 function love.load()
-    -- love.mouse.setVisible(false)
     SCREEN = Canvas()
 
     ScreenWidth, ScreenHeight = love.window.getDesktopDimensions()
@@ -25,9 +24,36 @@ function love.load()
 end
 
 
+function love.update()
+    DRUM_KIT:update()
+end
+
+
 function love.draw()
     SCREEN:draw(ScreenScale)
     DRUM_KIT:draw()
+end
+
+
+function love.keypressed(key)
+    if key == 'space' then
+        DRUM_KIT.drum_kick:trigger()
+    elseif key == 'a' then
+        DRUM_KIT.drum_snare:trigger()
+    elseif key == 's' then
+        DRUM_KIT.drum_tom1:trigger()
+    elseif key == 'd' then
+        DRUM_KIT.drum_tom2:trigger()
+
+    elseif key == 'j' then
+        DRUM_KIT.cymbal_crash1:trigger()
+    elseif key == 'k' then
+        DRUM_KIT.cymbal_hihat_top:trigger()
+    elseif key == 'l' then
+        DRUM_KIT.cymbal_ride:trigger()
+    elseif key == ';' then
+        DRUM_KIT.cymbal_crash2:trigger()
+    end
 end
 
 
