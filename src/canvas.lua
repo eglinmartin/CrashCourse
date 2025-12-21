@@ -127,10 +127,6 @@ function Canvas:draw(screen_scale)
     -- Reset sprite lists
     self.sprites_foreground = {}
     self.sprites_shadow = {}
-
-    -- love.graphics.setColor(0/255, 0/255, 0/255, 1)
-    -- love.graphics.rectangle("fill", 0, 108, 192, 108)
-
 end
 
 
