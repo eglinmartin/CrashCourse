@@ -1,1 +1,1 @@
-# BitCrash
+# Crash Course (A Drumming Game)
