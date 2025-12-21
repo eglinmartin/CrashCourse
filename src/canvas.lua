@@ -79,12 +79,22 @@ function Canvas:draw_static_sprite(sprite_name, sprite_coords, x, y, rotation, s
 end
 
 
+
 function Canvas:draw(screen_scale)
     -- Draw background colour
     love.graphics.clear(125/255, 173/255, 200/255)
 
+    -- Create shader for shadow rendering as block colour
+    local shadowShader = love.graphics.newShader[[
+        vec4 effect(vec4 color, Image tex, vec2 tc, vec2 pc) {
+            float a = Texel(tex, tc).a;
+            return vec4(color.rgb, a);
+        }
+    ]]
+    
     -- Draw shadow layer
-    love.graphics.setColor(0, 0, 0, 0.25)
+    love.graphics.setShader(shadowShader)
+    love.graphics.setColor(92/255, 129/255, 163/255, 1)
     for _, sprite in ipairs(self.sprites_shadow) do
         sprite.animation:draw(
             sprite.sprite_sheet_image,
@@ -99,6 +109,7 @@ function Canvas:draw(screen_scale)
     end
 
     -- Draw foreground layer
+    love.graphics.setShader()
     love.graphics.setColor(1, 1, 1, 1)
     for _, sprite in ipairs(self.sprites_foreground) do
         sprite.animation:draw(
